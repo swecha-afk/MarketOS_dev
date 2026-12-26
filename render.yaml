@@ -1,0 +1,24 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: marketos
+    runtime: docker
+    plan: free
+    healthCheckPath: /ready
+    envVars:
+      - key: MARKETOS_ENV
+        value: production
+      - key: MARKETOS_JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: marketos-db
+          property: connectionString
+      # Lets anyone with the address open a private sample workspace. Set to false for real use.
+      - key: MARKETOS_DEMO_MODE
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+databases:
+  - name: marketos-db
+    plan: free
